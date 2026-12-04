@@ -1,0 +1,5 @@
+# One search query per line. Write them the way you'd ask a colleague.
+GLP-1 receptor agonists and cardiovascular outcomes
+Semaglutide adverse events
+CRISPR base editing in vivo delivery
+Long COVID treatment randomized trials
