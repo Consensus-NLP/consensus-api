@@ -149,7 +149,7 @@ For production volume, custom rate limits, zero data retention and a DPA, [talk 
 - **Literature review and systematic review tooling.** Search by study design, screen abstracts, build evidence tables and monitor new publications.
 - **Citation checking.** Verify that the claims in a draft are supported by the papers it cites.
 
-Worked examples: [docs.consensus.app/use-cases](https://docs.consensus.app/use-cases).
+Worked examples: [docs.consensus.app/use-cases](https://docs.consensus.app/use-cases). Example apps: [`examples/`](examples).
 
 ## How it compares
 
