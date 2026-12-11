@@ -26,7 +26,8 @@ curl -G "https://api.consensus.app/v1/search" \
   -H "x-api-key: $CONSENSUS_API_KEY" \
   --data-urlencode "query=Does creatine improve cognition?" \
   --data-urlencode "year_min=2015" \
-  --data-urlencode "study_types=rct,meta-analysis"
+  --data-urlencode "study_types=rct" \
+  --data-urlencode "study_types=meta-analysis"
 ```
 
 **Python**
@@ -41,7 +42,7 @@ resp = requests.get(
     params={
         "query": "Does creatine improve cognition?",
         "year_min": 2015,
-        "study_types": "rct,meta-analysis",
+        "study_types": ["rct", "meta-analysis"],  # sent as repeated params
     },
 )
 for paper in resp.json()["results"]:
@@ -54,8 +55,9 @@ for paper in resp.json()["results"]:
 const params = new URLSearchParams({
   query: "Does creatine improve cognition?",
   year_min: "2015",
-  study_types: "rct,meta-analysis",
 });
+params.append("study_types", "rct");
+params.append("study_types", "meta-analysis");
 const resp = await fetch(`https://api.consensus.app/v1/search?${params}`, {
   headers: { "x-api-key": process.env.CONSENSUS_API_KEY },
 });
