@@ -27,7 +27,8 @@ def search(query: str, max_retries: int = 4, **params) -> dict:
     """Call GET /v1/search and return the JSON body.
 
     Extra keyword arguments are passed through as filters, for example
-    year_min=2015, study_types="rct,meta-analysis", human=True.
+    year_min=2015, study_types=["rct", "meta-analysis"], human=True.
+    List values are sent as repeated parameters (study_types=rct&study_types=meta-analysis).
     Retries with backoff on 429 and 5xx responses.
     """
     global _last_request
@@ -80,5 +81,5 @@ def _encode(value):
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, (list, tuple)):
-        return ",".join(str(v) for v in value)
+        return [str(v) for v in value]  # requests repeats the parameter for lists
     return value

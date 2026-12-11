@@ -19,7 +19,7 @@ from consensus_api import search
 query = " ".join(sys.argv[1:]) or "metformin and cancer risk"
 body = search(
     query,
-    study_types="rct,meta-analysis",
+    study_types=["rct", "meta-analysis"],
     human=True,
     sample_size_min=100,
     sjr_max=1,

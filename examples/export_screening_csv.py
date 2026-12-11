@@ -21,16 +21,22 @@ FIELDS = [
 parser = argparse.ArgumentParser()
 parser.add_argument("query")
 parser.add_argument("--max", type=int, default=100, help="maximum papers to export")
-parser.add_argument("--study-types", default="rct,systematic review,meta-analysis")
+parser.add_argument(
+    "--study-type",
+    action="append",
+    help="repeat to allow several, e.g. --study-type rct --study-type meta-analysis "
+    "(default: rct, systematic review, meta-analysis)",
+)
 parser.add_argument("--out", default="screening.csv")
 args = parser.parse_args()
+study_types = args.study_type or ["rct", "systematic review", "meta-analysis"]
 
 with open(args.out, "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
     writer.writeheader()
     count = 0
     for paper in search_all(
-        args.query, max_papers=args.max, study_types=args.study_types, page_size=100
+        args.query, max_papers=args.max, study_types=study_types, page_size=100
     ):
         row = dict(paper)
         row["authors"] = "; ".join(paper.get("authors") or [])
