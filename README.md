@@ -64,6 +64,8 @@ const { results } = await resp.json();
 
 More languages (Go, PHP, Ruby, Java) are in the [getting started guide](https://docs.consensus.app/api-get-started).
 
+**More Python examples** in [`examples/`](examples/): evidence filters, RAG grounding with numbered citations, scheduled monitoring of new papers, and CSV export for systematic review screening.
+
 ## Endpoints
 
 | Endpoint | What it does |
