@@ -11,7 +11,7 @@ The Consensus API is a REST API for semantic search over **400M+ scholarly artic
 
 Use it to ground LLM answers, RAG pipelines and AI agents in real, citable research, or to build literature review, systematic review and evidence monitoring tools. It's the same search engine that powers [Consensus](https://consensus.app), used by millions of researchers.
 
-Every plan includes API access. The Free plan includes 30 calls a month, so you can make a request in a couple of minutes.
+Every account, including Free, has free access to the API, so you can make your first request in a couple of minutes.
 
 ## Quickstart
 
@@ -135,13 +135,13 @@ Full parameter reference: [docs.consensus.app/api-reference/search](https://docs
 
 | | Free | Pro / Teams | Deep | Enterprise |
 |---|---|---|---|---|
-| Included calls per month | 30 | 500 | 2,000 | Custom |
+| Included calls per month | Free access | 500 | 2,000 | Custom |
 | Max papers per request | 20 | 300 | 750 | 1,000 |
 | Pagination | No | Yes | Yes | Yes |
 | Full-text excerpts | No | Yes | Yes | Yes |
 | Rate limit | 1 req/s | 1 req/s | 1 req/s | Custom |
 
-A call is one request per 100 papers returned (20 papers = 1 call, 150 papers = 2 calls). Paid plans can turn on additional usage at $0.05 per call. The API and the [Consensus MCP server](https://github.com/Consensus-NLP/consensus-mcp) share one monthly pool. Details: [API plans and access](https://docs.consensus.app/api-plans-and-access). Plan prices: [consensus.app/pricing](https://consensus.app/pricing/).
+A call is one request per 100 papers returned (20 papers = 1 call, 150 papers = 2 calls). Paid plans can turn on additional usage at $0.05 per call; additional usage isn't available on Free. The API and the [Consensus MCP server](https://github.com/Consensus-NLP/consensus-mcp) share one monthly pool. Details: [API plans and access](https://docs.consensus.app/api-plans-and-access). Plan prices: [consensus.app/pricing](https://consensus.app/pricing/).
 
 For production volume, custom rate limits, zero data retention and a DPA, [talk to us about Enterprise](https://consensus.app/home/api/).
 
@@ -166,7 +166,7 @@ PubMed (E-utilities), Europe PMC, OpenAlex, Semantic Scholar and Crossref all ha
 | Evidence signals per paper | Study type, sample size, journal quartile, takeaway | Usually publication type and citation counts |
 | Full text | Licensed and open-access full-text passages | Abstracts and metadata; open-access full text in some |
 | Research agent | Threads API returns cited, written answers | No |
-| Cost | Free tier, then plan-based | Free |
+| Cost | Free API access on every account, then plan-based | Free |
 
 If you need raw metadata at very high volume, a free metadata API may be the better fit. If you need the right papers for a question, with evidence signals and full text an LLM can use, use Consensus. More detail: [Consensus API vs PubMed, Europe PMC, OpenAlex and Semantic Scholar](https://docs.consensus.app/api-comparison).
 
