@@ -77,6 +77,9 @@ More languages (Go, PHP, Ruby, Java) are in the [getting started guide](https://
 | `GET /v1/threads/{thread_id}` | Poll a Thread for the agent's cited answer. |
 | `POST /v1/threads/{thread_id}/interactions` | Ask a follow-up that builds on earlier answers. |
 | `GET /v1/threads` | List your Threads. |
+| `GET /v1/papers/full_text` | Read the complete text of open-access papers (paid plans). |
+| `GET /v1beta/papers/citations` | Find the papers that cite up to 20 seed papers (beta, paid plans). |
+| `GET /v1beta/papers/references` | Find the papers that up to 20 seed papers cite (beta, paid plans). |
 
 Base URL `https://api.consensus.app`. Authenticate every request with your key in the `x-api-key` header.
 
@@ -135,13 +138,13 @@ Full parameter reference: [docs.consensus.app/api-reference/search](https://docs
 
 | | Free | Pro / Teams | Deep | Enterprise |
 |---|---|---|---|---|
-| Included calls per month | Free access | 500 | 2,000 | Custom |
+| Usage | Free access | Expanded | Maximum | Custom |
 | Max papers per request | 20 | 300 | 750 | 1,000 |
 | Pagination | No | Yes | Yes | Yes |
 | Full-text excerpts | No | Yes | Yes | Yes |
 | Rate limit | 1 req/s | 1 req/s | 1 req/s | Custom |
 
-A call is one request per 100 papers returned (20 papers = 1 call, 150 papers = 2 calls). Paid plans can turn on additional usage at $0.05 per call; additional usage isn't available on Free. The API and the [Consensus MCP server](https://github.com/Consensus-NLP/consensus-mcp) share one monthly pool. Details: [API plans and access](https://docs.consensus.app/api-plans-and-access). Plan prices: [consensus.app/pricing](https://consensus.app/pricing/).
+A call is one request per 100 papers returned (20 papers = 1 call, 150 papers = 2 calls). Paid plans can turn on additional usage at $0.05 per call; additional usage isn't available on Free. The API and the [Consensus MCP server](https://github.com/Consensus-NLP/consensus-mcp) share one monthly pool, and plans don't include a fixed number of calls. Details: [API plans and access](https://docs.consensus.app/api-plans-and-access). Plan prices: [consensus.app/pricing](https://consensus.app/pricing/).
 
 For production volume, custom rate limits, zero data retention and a DPA, [talk to us about Enterprise](https://consensus.app/home/api/).
 
